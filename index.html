@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>信息检索与路线评估 · v2.5 多选版</title>
+  <title>信息检索与路线评估 · v2.5 纯净版</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -68,7 +68,7 @@
       </div>
       <div>
         <h1 class="text-base font-bold text-slate-900 leading-tight">信息检索与路线评估</h1>
-        <p class="text-[11px] text-slate-400 leading-tight mt-0.5">多维多选筛选 · 6种交通时长 · v2.5 多选版</p>
+        <p class="text-[11px] text-slate-400 leading-tight mt-0.5">多维多选筛选 · 6种交通时长 · v2.5 纯净版</p>
       </div>
     </div>
 
@@ -219,7 +219,7 @@
               <span id="splitCountHint" class="text-[11px] font-semibold text-brand-600">等待输入</span>
             </div>
           </div>
-          <textarea id="pasteRawText" rows="6" placeholder="可直接粘贴一整段包含多条排单的文字，例如：&#10;#可打折&#10;编号：2026111402&#10;地址：余杭区湖山帝景湾南苑&#10;年级：二年级&#10;科目：英语&#10;提供时薪：400 2h 或 老师报价&#10;..."
+          <textarea id="pasteRawText" rows="6" placeholder="可直接粘贴一整段包含多条排单的文字，例如：&#10;地址：某某区某某小区&#10;年级：初二&#10;科目：数学&#10;提供时薪：400 2h 或 老师报价&#10;..."
             class="w-full p-3 text-xs leading-relaxed bg-white border border-slate-200 focus:border-brand-500 rounded-xl outline-none resize-y"></textarea>
 
           <!-- 实时拆分预览条 -->
@@ -266,7 +266,7 @@
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">详细地址 / 小区</label>
-              <input id="formAddress" type="text" placeholder="如：湖山帝景湾南苑"
+              <input id="formAddress" type="text" placeholder="如：某某小区"
                 class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl outline-none focus:border-brand-500" />
             </div>
             <div>
@@ -410,7 +410,7 @@
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
         <div>
           <h2 class="text-base font-bold text-slate-900">🗂 历史记录与数据备份</h2>
-          <p class="text-xs text-slate-400 mt-0.5">所有录入信息自动保存在当前浏览器，支持导出备份与跨设备恢复</p>
+          <p class="text-xs text-slate-400 mt-0.5">所有录入信息仅保存在您当前浏览器本地，彼此隔离，支持导出备份与恢复</p>
         </div>
         <button id="btnCloseHistory" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center transition">✕</button>
       </div>
@@ -594,85 +594,15 @@
         '19号线': ['杭州西站', '创景路', '西溪湿地北', '沈塘桥', '西湖文化广场', '火车东站', '萧山国际机场']
       };
 
-      /* 默认起点列表 */
+      /* 默认通用地标起点 */
       const DEFAULT_ORIGINS = [
         { id: 'orig_hz_center', name: '杭州市中心（武林广场）', lat: 30.2718, lng: 120.1633 },
         { id: 'orig_hz_xiaoshan', name: '杭州市萧山区（人民广场）', lat: 30.1830, lng: 120.2654 },
         { id: 'orig_hz_yuhang', name: '杭州市余杭区（未来科技城）', lat: 30.2812, lng: 120.0124 }
       ];
 
-      /* 初始示例数据（带完整多行原始文本） */
-      const DEFAULT_RECORDS = [
-        {
-          id: 'rec_demo_1',
-          orderNo: '2026111402',
-          title: '余杭区 二年级英语 (2026111402)',
-          area: '杭州市余杭区',
-          address: '余杭区湖山帝景湾南苑',
-          subjects: ['英语'],
-          subject: '英语',
-          grades: ['小学'],
-          grade: '小学',
-          classMode: '一对一',
-          timeSlot: '工作日白天',
-          salaryMin: 70,
-          salaryMax: 120,
-          salaryText: '¥70-120/时',
-          isNegotiable: false,
-          teacherType: '大学生',
-          gender: '限女',
-          isInternational: false,
-          lat: 30.2695,
-          lng: 119.9722,
-          rawText: '#可打折\n编号：2026111402\n地址：余杭区湖山帝景湾南苑\n年级：二年级\n科目：英语\n时长次数：一周2次，一次1到1.5小时\n学生情况：英语学习有2年，想结合三年级的教材，提前把三年级需要的单词以及知识点全部熟悉\n补习时间：周中下午3点40\n提供时薪：浙大120/h,其他一本学校70-80/h\n老师要求：女老师，口语好，经验丰富'
-        },
-        {
-          id: 'rec_demo_2',
-          orderNo: '2026111602',
-          title: '余杭区 六年级数学 (2026111602)',
-          area: '杭州市余杭区',
-          address: '余杭区南湖丽景',
-          subjects: ['数学'],
-          subject: '数学',
-          grades: ['小学'],
-          grade: '小学',
-          classMode: '一对一',
-          timeSlot: '周末白天',
-          salaryMin: 100,
-          salaryMax: 100,
-          salaryText: '¥100/时',
-          isNegotiable: false,
-          teacherType: '大学生',
-          gender: '限男',
-          isInternational: false,
-          lat: 30.2650,
-          lng: 119.9610,
-          rawText: '#可打折\n编号：2026111602\n地址：余杭区南湖丽景\n年级：六年级\n性别：男孩\n科目：数学\n学生情况：成绩不错\n时长次数：一周一次，一次2小时\n补习时间：周六上午或者周日下午\n时薪：浙大的100左右\n要求：男老师，经验丰富'
-        },
-        {
-          id: 'rec_demo_3',
-          orderNo: '202652109',
-          title: '钱塘区 初二数学 (202652109)',
-          area: '杭州市钱塘区',
-          address: '钱塘区河庄街道江东锦绣',
-          subjects: ['数学'],
-          subject: '数学',
-          grades: ['初中'],
-          grade: '初中',
-          classMode: '一对一',
-          timeSlot: '周末白天',
-          salaryMin: 150,
-          salaryMax: 150,
-          salaryText: '¥150/时',
-          isNegotiable: false,
-          teacherType: '专职',
-          gender: '男女不限',
-          isInternational: false,
-          lat: 30.3128,
-          lng: 120.4795,
-          rawText: '#复购\n编号：202652109\n地址：钱塘区河庄街道江东锦绣\n年级：初二\n科目：数学\n时长次数：一周一次，一次2小时\n学生情况：70-80分\n补习时间：周日上午10点-12点\n提供时薪：专职3002h\n老师要求：能够长期带教，寒暑假也有时间，数学成绩要好，有初二浙教教学经验，了解考试方向'
-        }
-      ];
+      /* 初始数据为空白（不包含任何示例信息） */
+      const DEFAULT_RECORDS = [];
 
       /* =====================================================================
          2. 应用状态管理
@@ -785,12 +715,12 @@
           const savedRecords = localStorage.getItem(STORAGE_KEYS.RECORDS);
           if (savedRecords) {
             const parsed = JSON.parse(savedRecords);
-            state.records = Array.isArray(parsed) ? parsed.map(normalizeRecord) : DEFAULT_RECORDS.map(normalizeRecord);
+            state.records = Array.isArray(parsed) ? parsed.map(normalizeRecord) : [];
           } else {
             state.records = DEFAULT_RECORDS.map(normalizeRecord);
           }
         } catch (e) {
-          state.records = DEFAULT_RECORDS.map(normalizeRecord);
+          state.records = [];
         }
 
         try {
@@ -883,13 +813,12 @@
       function planMetroRoute(origLat, origLng, destLat, destLng) {
         const startNear = findNearestStation(origLat, origLng);
         const endNear = findNearestStation(destLat, destLng);
-        // 超出杭州地铁覆盖范围（距最近站超过 6km）则不生成本地地铁路线
         if (!startNear.name || !endNear.name || startNear.distKm > 6 || endNear.distKm > 6) {
           return null;
         }
         if (startNear.name === endNear.name) return null;
 
-        const TRANSFER_PENALTY = 6; // 换乘约 6 分钟
+        const TRANSFER_PENALTY = 6;
         const dist = {};
         const prev = {};
         const visited = new Set();
@@ -930,7 +859,6 @@
 
         if (!bestEndKey) return null;
 
-        // 回溯路径并按线路分段
         const steps = [];
         let k = bestEndKey;
         while (prev[k]) {
@@ -965,7 +893,7 @@
         const walkOutMin = Math.max(2, (walkOutKm / 4.5) * 60);
         const totalStops = steps.length;
         const transfers = Math.max(0, segments.length - 1);
-        const totalMin = walkInMin + bestEndCost + 4 + walkOutMin; // 4分钟候车
+        const totalMin = walkInMin + bestEndCost + 4 + walkOutMin;
 
         const lineChain = segments.map(s => s.line).join(' → ');
         const summary = `🚇 ${lineChain} · ${transfers === 0 ? '直达' : `换乘${transfers}次`} · ${totalStops}站`;
@@ -1005,17 +933,10 @@
       /* =====================================================================
          5. 长文本智能拆分引擎 + 单条订单高精度解析
          ===================================================================== */
-
-      /**
-       * 将一整段包含多条排单信息的文本，精准拆分为多条独立原始文本块。
-       * 支持 3 种模式：smart（智能识别）、blank（按空行）、line（每行一条）。
-       * 重点解决：无空行、无冒号、带数字序号、或整段挤在同一行导致无法拆开的问题。
-       */
       function splitOrderBlocks(rawInput, mode = 'smart') {
         if (!rawInput || !rawInput.trim()) return [];
         let text = rawInput.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
 
-        // 模式 1：按空行强制拆分
         if (mode === 'blank') {
           return text
             .split(/\n\s*\n+/)
@@ -1023,7 +944,6 @@
             .filter(s => s.length > 2);
         }
 
-        // 模式 2：按每行一条强制拆分
         if (mode === 'line') {
           return text
             .split('\n')
@@ -1031,8 +951,6 @@
             .filter(s => s.length > 2 && !/^[\s\-=_*—~·•]{3,}$/.test(s));
         }
 
-        // 模式 3：智能识别拆分
-        // 预处理：如果多条信息被压在同一行里（中间出现 #标签 或 编号：），先自动补换行
         text = text
           .replace(/([^\n])\s+(#(?:可打折|复购|急单|新单|加急|特价|推荐|一对一|一对多|线上|线下|[\u4e00-\u9fa5A-Za-z0-9]{2,10})(?=\s|$))/g, '$1\n$2')
           .replace(/([^\n])\s+((?:编号|单号|订单号|家教编号)\s*[：:]\s*[A-Za-z0-9_-]{3,})/g, '$1\n$2');
@@ -1040,11 +958,9 @@
         const rawLines = text.split('\n');
         const dividerRe = /^[\s\-=_*—~·•]{3,}$/;
         const hashtagStartRe = /^#[^\s#]{1,20}/;
-        // 放宽序号识别：支持 1. / 1、 / (1) / ① / 【1】 / 第1单 / 编号： 等任意开头
         const explicitStartRe = /^(?:【\s*(?:编号|单号|订单号|家教编号|序号|急单|新单|复购|可打折|\d+)\s*】|(?:编号|单号|订单号|家教编号|序号)\s*[：:]|(?:[(（]\d{1,2}[)）]|\d{1,2}\s*[、.．\)）]|[①②③④⑤⑥⑦⑧⑨⑩]|第\s*\d+\s*[单条]))/;
         const areaStartRe = /^(?:【)?(?:杭州市|余杭|萧山|钱塘|西湖|滨江|上城|拱墅|临平|富阳|临安|杭州|上海|浦东|徐汇|静安|闵行|北京|深圳|广州|苏州|南京|宁波)/;
 
-        // 识别行首字段类型
         function detectFieldKey(line) {
           const m = line.match(/^(?:【)?\s*(编号|单号|订单号|地址|地点|位置|地区|区域|小区|年级|学生年级|科目|学科|补习科目|辅导科目|补习时间|上课时间|授课时间|时间|提供时薪|时薪|薪资|课酬|报酬|费用|价格|老师要求|要求|师资要求|学生情况|基本情况|时长次数|上课频率|授课形式|性别)\s*(?:】)?\s*[：:]/);
           if (!m) return null;
@@ -1063,7 +979,6 @@
           return raw;
         }
 
-        // 判断单行本身是否像一条完整的紧凑排单（同时含地区/年级/科目/薪资中的至少2项）
         function isCompactOrderLine(line) {
           let score = 0;
           if (areaStartRe.test(line) || /(?:区|县|街道|小区|苑|府|城|花园|公寓)/.test(line)) score++;
@@ -1085,7 +1000,6 @@
           currentFields = new Set();
         }
 
-        // 判断当前块是否已经是一条实质内容（而不仅仅是孤立的 #标签 行）
         function hasSubstantiveContent() {
           if (currentFields.size > 0) return true;
           const nonTagLines = currentLines.filter(l => !hashtagStartRe.test(l.trim()));
@@ -1095,13 +1009,11 @@
         for (let i = 0; i < rawLines.length; i++) {
           const trimmed = rawLines[i].trim();
 
-          // 1) 空行：记录标记
           if (!trimmed) {
             pendingBlank = true;
             continue;
           }
 
-          // 2) 明确分隔线（如 --- / ===）
           if (dividerRe.test(trimmed)) {
             if (currentLines.length) flushCurrent();
             pendingBlank = false;
@@ -1112,27 +1024,18 @@
           let shouldStartNew = false;
 
           if (currentLines.length > 0 && hasSubstantiveContent()) {
-            // 规则 A：遇到新的 #标签 行（如 #可打折 #复购）
             if (hashtagStartRe.test(trimmed)) {
               shouldStartNew = true;
-            }
-            // 规则 B：遇到编号或序号起始行（如 编号： / 1. / 2、 / ① / 【1】）
-            else if (explicitStartRe.test(trimmed)) {
+            } else if (explicitStartRe.test(trimmed)) {
               shouldStartNew = true;
-            }
-            // 规则 C：重复出现核心字段（编号/地址/年级/科目/时薪 再次出现，说明已是下一条）
-            else if (fieldKey && ['orderNo', 'address', 'grade', 'subject', 'salary'].includes(fieldKey) && currentFields.has(fieldKey)) {
+            } else if (fieldKey && ['orderNo', 'address', 'grade', 'subject', 'salary'].includes(fieldKey) && currentFields.has(fieldKey)) {
               shouldStartNew = true;
-            }
-            // 规则 D：空行分隔——只要不是明显属于上一条的补充字段（未出现过的 req/info/salary/time），空行即拆分为新一条
-            else if (pendingBlank) {
+            } else if (pendingBlank) {
               const isContinuationField = fieldKey && ['req', 'info', 'salary', 'time', 'duration'].includes(fieldKey) && !currentFields.has(fieldKey);
               if (!isContinuationField) {
                 shouldStartNew = true;
               }
-            }
-            // 规则 E：无空行且无字段冒号，但上一条和当前行都是“单行紧凑完整订单”
-            else if (!fieldKey && currentFields.size === 0 && isCompactOrderLine(trimmed) && isCompactOrderLine(currentLines[currentLines.length - 1])) {
+            } else if (!fieldKey && currentFields.size === 0 && isCompactOrderLine(trimmed) && isCompactOrderLine(currentLines[currentLines.length - 1])) {
               shouldStartNew = true;
             }
           }
@@ -1159,24 +1062,20 @@
         return splitOrderBlocks(raw, mode);
       }
 
-      /* 解析薪资：修复 400 2h / 3002h 等多小时总价折算，并识别 面议/老师报价 */
       function parseSalaryInfo(rawText) {
         const text = rawText || '';
         const salaryLineMatch = text.match(/(?:提供时薪|时薪|薪资|课酬|报酬|费用|价格)\s*[：:]\s*([^\n]+)/);
         const targetText = salaryLineMatch ? salaryLineMatch[1] : text;
 
-        // 1) 判断是否包含“面议/老师报价”类表述（排除“时间协商”）
         const negRegexInSalaryLine = /报价|自报|面议|商量|协商|可谈|待定|不定|议价/;
         const negRegexGlobal = /(?:老师|自己|自行|带|给)?报价|薪资\s*(?:面议|可?商量|可?协商|可谈|待定)|时薪\s*(?:面议|可?商量|可?协商|可谈|待定)|价格\s*(?:面议|可?商量|可?协商|可谈)|费用\s*(?:面议|可?商量|可?协商|可谈)|课酬\s*(?:面议|可?商量|可?协商|可谈)|薪资待定|待遇面议|工资面议/;
         let isNegotiable = salaryLineMatch
           ? negRegexInSalaryLine.test(targetText)
           : negRegexGlobal.test(text);
 
-        // 2) 提取并折算所有数值（优先剥离多小时打包价，避免 400 2h 被当成 400/h）
         const hourlyRates = [];
         let working = targetText;
 
-        // 2a) 识别中文小时写法：400两小时 / 300两个小时 / 450三小时
         working = working.replace(/(\d{2,4})\s*(?:元|块)?\s*[\/／\s]*?(两|二|三|四|1\.5|2\.5)\s*(?:个)?小时/g, (_, moneyStr, hrWord) => {
           const money = Number(moneyStr);
           const hrMap = { '两': 2, '二': 2, '三': 3, '四': 4 };
@@ -1188,7 +1087,6 @@
           return ' ';
         });
 
-        // 2b) 识别多小时数字写法：400 2h / 400/2h / 400元2小时 / 300/1.5h / 400-500 2h
         working = working.replace(/(\d{2,4})(?:\s*[-~～到至]\s*(\d{2,4}))?\s*(?:元|块)?\s*(?:[\/／]|每|\s+)\s*(\d(?:\.\d)?)\s*(?:h|H|小时|课时)/g, (_, m1Str, m2Str, hrStr) => {
           const hrs = Number(hrStr);
           if (hrs > 0 && hrs <= 8) {
@@ -1202,7 +1100,6 @@
           return ' ';
         });
 
-        // 2c) 识别紧贴的多小时写法：专职3002h / 4002h / 3001.5h
         working = working.replace(/(\d{3,4})(\d(?:\.\d)?)\s*(?:h|H|小时)/g, (full, mStr, hrStr) => {
           const money = Number(mStr);
           const hrs = Number(hrStr);
@@ -1216,10 +1113,8 @@
           return full;
         });
 
-        // 2d) 识别常规单小时区间或单价：70-80/h、120/h、100左右、每小时150
         working = working.replace(/(\d{2,4})\s*[-~～到至]\s*(\d{2,4})\s*(?:元|块)?\s*(?:[\/／]\s*(?:h|H|小时|时)|左右|上下)?/g, (full, aStr, bStr) => {
           const a = Number(aStr), b = Number(bStr);
-          // 排除明显像分数的 70-80分
           if (/分/.test(full)) return full;
           if (a >= 30 && a <= 1500 && b >= 30 && b <= 1500) {
             hourlyRates.push(a, b);
@@ -1228,9 +1123,8 @@
           return full;
         });
 
-        working.replace(/(?:每小时|时薪)?\s*(\d{2,4})\s*(?:元|块)?\s*(?:[\/／]\s*(?:h|H|小时|时)|左右|上下|起|\+)?/g, (full, numStr, offset) => {
+        working.replace(/(?:每小时|时薪)?\s*(\d{2,4})\s*(?:元|块)?\s*(?:[\/／]\s*(?:h|H|小时|时)|左右|上下|起|\+)?/g, (full, numStr) => {
           const num = Number(numStr);
-          // 若是从整段文本匹配（没有明确“时薪：”行），则要求带货币/小时上下文，避免把编号、时间、分数误抓成时薪
           if (!salaryLineMatch) {
             const hasUnit = /元|块|\/h|\/H|\/小时|\/时|每小时|时薪|左右/.test(full);
             if (!hasUnit) return full;
@@ -1246,7 +1140,6 @@
           salaryMin = Math.min(...hourlyRates);
           salaryMax = Math.max(...hourlyRates);
         } else {
-          // 没识别出任何数字薪资 -> 自动归类为 面议/老师报价
           isNegotiable = true;
         }
 
@@ -1260,12 +1153,10 @@
         return { salaryMin, salaryMax, salaryText, isNegotiable };
       }
 
-      /* 解析时间段（含 18:00+ 晚间识别与 时间灵活/协商） */
       function parseTimeSlot(rawText) {
         const timeLineMatch = rawText.match(/(?:补习时间|上课时间|授课时间|辅导时间|时间)\s*[：:]\s*([^\n]+)/);
         const t = timeLineMatch ? timeLineMatch[1] : rawText;
 
-        // 明确协商/灵活
         if (/协商|灵活|待定|双方沟通|均可|都可以|随时|寒暑假|商量/.test(t) && !/(?:周[一二三四五六日天]|周末|周中|工作日)/.test(t)) {
           return '时间灵活/协商';
         }
@@ -1276,7 +1167,6 @@
         if (hasWeekend && hasWeekday) return '时间灵活/协商';
         if (!hasWeekend && !hasWeekday) return '时间灵活/协商';
 
-        // 判断早晚：含“晚/傍晚/放学后/晚自习” 或 18:00-23:59 / 18点-23点
         let isEvening = /晚|傍晚|放学后|晚自习/.test(t);
         if (!isEvening) {
           const hourMatches = [...t.matchAll(/(?:^|[^\d])(1[89]|2[0-3])\s*(?:点|:|：)/g)];
@@ -1295,15 +1185,12 @@
         return '时间灵活/协商';
       }
 
-      /* 解析单条原始文本为结构化订单对象 */
       function parseSingleOrderText(rawText) {
         const text = (rawText || '').trim();
 
-        // 1. 订单编号
         const orderNoMatch = text.match(/(?:编号|单号|订单号|家教编号)\s*[：:]\s*([A-Za-z0-9_-]+)/);
         const orderNo = orderNoMatch ? orderNoMatch[1].trim() : '';
 
-        // 2. 地址与地区
         const addrMatch = text.match(/(?:地址|地点|位置|小区)\s*[：:]\s*([^\n]+)/);
         const address = addrMatch ? addrMatch[1].trim() : '';
 
@@ -1324,7 +1211,6 @@
           }
         }
 
-        // 3. 学科科目（支持单条多学科）
         const subjLineMatch = text.match(/(?:科目|学科|补习科目|辅导科目)\s*[：:]\s*([^\n]+)/);
         const subjSource = subjLineMatch ? subjLineMatch[1] : text;
         const subjects = [];
@@ -1346,7 +1232,6 @@
         });
         if (!subjects.length) subjects.push('全科/其他');
 
-        // 4. 学生年级段 / 群体（支持年级 + 体育生/艺术生 双标签共存）
         const gradeLineMatch = text.match(/(?:年级|学生年级|学生情况|基本情况)\s*[：:]\s*([^\n]+)/);
         const gradeSource = (gradeLineMatch ? gradeLineMatch[1] : '') + ' ' + text;
         const grades = [];
@@ -1357,7 +1242,6 @@
         if (/高中|高一|高二|高三|高考|复读/.test(gradeSource)) grades.push('高中');
         if (/大学|本科|考研|成人|成年|大一|大二|大三|大四|专升本/.test(gradeSource)) grades.push('大学/成人');
 
-        // 特殊群体：体育生、艺术生
         if (/体育生|体考生|体考|体育特长|体育单招|高水平运动/.test(text)) {
           grades.push('体育生');
         }
@@ -1367,19 +1251,14 @@
 
         if (!grades.length) grades.push('小学');
 
-        // 5. 授课形式（一对一 / 一对多）
         let classMode = '一对一';
         if (/一对多|1对多|一对二|1对2|一对三|1对3|一对四|1对4|一对五|小班|班课|大班|双胞胎|龙凤胎|两个孩子|两个小朋友|两姐弟|两姐妹|两兄弟|兄妹|姐弟|姐妹|兄弟|拼课|集体课|多人|2个学生|3个学生/.test(text)) {
           classMode = '一对多';
         }
 
-        // 6. 时间段
         const timeSlot = parseTimeSlot(text);
-
-        // 7. 薪资
         const { salaryMin, salaryMax, salaryText, isNegotiable } = parseSalaryInfo(text);
 
-        // 8. 师资身份
         let teacherType = '不限';
         const isPro = /专职|全职|在职|机构老师|学校老师|专业老师/.test(text);
         const isCollege = /大学生|在校生|本科|研究生|硕士|浙大|一本|二本|985|211|杭师大|工大|理工/.test(text);
@@ -1387,17 +1266,14 @@
         else if (isCollege && !isPro) teacherType = '大学生';
         else if (isPro && isCollege) teacherType = '不限';
 
-        // 9. 性别要求（重点看要求行，避免把“性别：男孩”误判成“限男老师”）
         let gender = '男女不限';
         const reqMatch = text.match(/(?:老师要求|要求|师资要求)\s*[：:]\s*([^\n]+)/);
         const genderSource = reqMatch ? reqMatch[1] : text;
         if (/女老师|女教师|女生|限女|只要女|女大学生/.test(genderSource)) gender = '限女';
         else if (/男老师|男教师|男生|限男|只要男|男大学生/.test(genderSource)) gender = '限男';
 
-        // 10. 双语 / 国际课程
         const isInternational = /双语|国际学校|国际班|IB|AP|A-?Level|IGCSE|全英文|外教/i.test(text);
 
-        // 11. 坐标自动匹配（附带轻微随机抖动避免同区多单完全重叠）
         let lat = getActiveOrigin().lat;
         let lng = getActiveOrigin().lng;
         let matchedCoord = null;
@@ -1414,7 +1290,6 @@
           lng = Number((matchedCoord[1] + jitterLng).toFixed(5));
         }
 
-        // 12. 自动拼装清晰标题
         const shortArea = area.replace(/^杭州市/, '');
         const rawGradeWord = gradeLineMatch ? gradeLineMatch[1].replace(/[，,。].*$/, '').slice(0, 8) : grades[0];
         const titleCore = `${shortArea || '待定'} ${rawGradeWord}${subjects.join('、')}`;
@@ -1461,37 +1336,32 @@
 
       function evaluateRecordAgainstFilters(rec, f, searchQuery) {
         const reasons = [];
-        const fieldStatus = {}; // key -> 'match' | 'miss' | 'neutral'
+        const fieldStatus = {};
 
-        // 0. 顶部关键字搜索
         const q = (searchQuery || '').trim().toLowerCase();
         if (q) {
           const hay = `${rec.title} ${rec.orderNo} ${rec.area} ${rec.address} ${rec.subjects.join(' ')} ${rec.grades.join(' ')} ${rec.classMode} ${rec.rawText}`.toLowerCase();
           if (!hay.includes(q)) reasons.push(`关键词不符（搜索「${searchQuery}」）`);
         }
 
-        // 1. 学科科目（多选：命中任意所选科目即通过）
         if (f.subjects.length > 0) {
           const hit = rec.subjects.some(s => f.subjects.includes(s));
           fieldStatus.subjects = hit ? 'match' : 'miss';
           if (!hit) reasons.push(`学科不符（提取为「${rec.subjects.join('、')}」，筛选「${f.subjects.join('、')}」）`);
         }
 
-        // 2. 年级段/群体（多选：命中任意所选标签即通过）
         if (f.grades.length > 0) {
           const hit = rec.grades.some(g => f.grades.includes(g));
           fieldStatus.grades = hit ? 'match' : 'miss';
           if (!hit) reasons.push(`群体/年级不符（提取为「${rec.grades.join('、')}」，筛选「${f.grades.join('、')}」）`);
         }
 
-        // 3. 授课形式（多选）
         if (f.classModes.length > 0) {
           const hit = f.classModes.includes(rec.classMode);
           fieldStatus.classMode = hit ? 'match' : 'miss';
           if (!hit) reasons.push(`授课形式不符（提取为「${rec.classMode}」，筛选「${f.classModes.join('、')}」）`);
         }
 
-        // 4. 时间段（多选 + 防漏单开关）
         if (f.timeSlots.length > 0) {
           let hit = f.timeSlots.includes(rec.timeSlot);
           if (!hit && f.includeFlexibleTime && rec.timeSlot === '时间灵活/协商') hit = true;
@@ -1499,7 +1369,6 @@
           if (!hit) reasons.push(`时间段不符（提取为「${rec.timeSlot}」，筛选「${f.timeSlots.join('、')}」）`);
         }
 
-        // 5. 时薪范围（多选，含 面议/老师报价）
         if (f.salaryRanges.length > 0) {
           const hit = f.salaryRanges.some(rk => matchesSalaryRange(rec, rk));
           fieldStatus.salary = hit ? 'match' : 'miss';
@@ -1509,21 +1378,18 @@
           }
         }
 
-        // 6. 师资身份（多选）
         if (f.teacherTypes.length > 0) {
           const hit = f.teacherTypes.includes(rec.teacherType);
           fieldStatus.teacherType = hit ? 'match' : 'miss';
           if (!hit) reasons.push(`师资身份不符（提取为「${rec.teacherType}」，筛选「${f.teacherTypes.join('、')}」）`);
         }
 
-        // 7. 性别要求（多选）
         if (f.genders.length > 0) {
           const hit = f.genders.includes(rec.gender);
           fieldStatus.gender = hit ? 'match' : 'miss';
           if (!hit) reasons.push(`性别要求不符（提取为「${rec.gender}」，筛选「${f.genders.join('、')}」）`);
         }
 
-        // 8. 双语/国际
         if (f.international === 'yes') {
           const hit = rec.isInternational;
           fieldStatus.international = hit ? 'match' : 'miss';
@@ -1534,7 +1400,6 @@
           if (!hit) reasons.push('仅看普通课程（该单为双语/国际）');
         }
 
-        // 9. 所属地区（多选标签 OR 自定义关键字模糊匹配）
         const areaKw = (f.areaKeyword || '').trim();
         if (f.areas.length > 0 || areaKw) {
           const areaFull = `${rec.area} ${rec.address}`;
@@ -1588,7 +1453,6 @@
         const origin = getActiveOrigin();
         map = L.map('map', { zoomControl: true }).setView([origin.lat, origin.lng], 11);
 
-        // 高德中文底图
         L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
           subdomains: ['1', '2', '3', '4'],
           maxZoom: 18,
@@ -1599,7 +1463,6 @@
         markersLayer = L.layerGroup().addTo(map);
         routeLayer = L.layerGroup().addTo(map);
 
-        // 地图点击事件（用于“去地图点选起点”）
         map.on('click', (e) => {
           if (!state.isPickingOriginOnMap) return;
           const name = state.pendingOriginName || `自定义起点 (${e.latlng.lat.toFixed(3)}, ${e.latlng.lng.toFixed(3)})`;
@@ -1666,21 +1529,18 @@
         const metroPlan = planMetroRoute(origin.lat, origin.lng, rec.lat, rec.lng);
 
         if (metroPlan) {
-          // 绘制起点 -> 上车站（步行虚线）
           const startCoord = METRO_STATIONS[metroPlan.startStation];
           const endCoord = METRO_STATIONS[metroPlan.endStation];
           L.polyline([[origin.lat, origin.lng], startCoord], {
             color: '#64748b', weight: 3, dashArray: '5, 6', opacity: 0.85
           }).addTo(routeLayer);
 
-          // 绘制各段彩色地铁线
           metroPlan.segments.forEach(seg => {
             const latlngs = seg.stations.map(st => METRO_STATIONS[st]).filter(Boolean);
             L.polyline(latlngs, {
               color: seg.color, weight: 5, opacity: 0.92
             }).addTo(routeLayer);
 
-            // 标注首尾换乘/起终点站
             [seg.from, seg.to].forEach(stName => {
               const c = METRO_STATIONS[stName];
               if (!c) return;
@@ -1695,12 +1555,10 @@
             });
           });
 
-          // 绘制下车站 -> 终点（步行虚线）
           L.polyline([endCoord, [rec.lat, rec.lng]], {
             color: '#64748b', weight: 3, dashArray: '5, 6', opacity: 0.85
           }).addTo(routeLayer);
         } else {
-          // 直线参考虚线
           L.polyline([[origin.lat, origin.lng], [rec.lat, rec.lng]], {
             color: '#2563eb', weight: 3, dashArray: '6, 6', opacity: 0.8
           }).addTo(routeLayer);
@@ -1721,7 +1579,6 @@
 
         sub.textContent = `${origin.name} → ${rec.address || rec.area}（约 ${est.roadKm.toFixed(1)} km）`;
 
-        // 高德实时公交换乘跳转链接
         const amapUrl = `https://uri.amap.com/navigation?from=${origin.lng},${origin.lat},${encodeURIComponent(origin.name)}&to=${rec.lng},${rec.lat},${encodeURIComponent(rec.address || rec.title)}&mode=bus&policy=1&src=tutor_map&callnative=0`;
         amapBtn.href = amapUrl;
 
@@ -1864,6 +1721,17 @@
         document.getElementById('totalCount').textContent = state.records.length;
 
         const container = document.getElementById('cardsContainer');
+        if (state.records.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-14 px-5 space-y-2.5">
+              <div class="text-3xl">🗺️</div>
+              <div class="text-sm font-bold text-slate-700">当前列表为空</div>
+              <p class="text-xs text-slate-400 leading-relaxed">点击右上角 <b>「+ 录入信息」</b> 粘贴单条或多条排单文字，即可自动拆分、地图落点并按多维度筛选。<br/>您录入的数据仅保存在当前浏览器本地，他人无法看到。</p>
+            </div>
+          `;
+          return;
+        }
+
         if (!filteredList.length) {
           container.innerHTML = `
             <div class="text-center py-12 px-4 space-y-2">
@@ -1924,7 +1792,6 @@
 
             ${metroPlan ? `<div class="mt-2 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 font-medium truncate">${escapeHtml(metroPlan.summary)}</div>` : ''}
 
-            <!-- 快捷操作栏 -->
             <div class="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="view-raw" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-[11px] font-semibold transition">📄 查看原文</button>
@@ -1933,7 +1800,6 @@
               <button type="button" data-action="delete" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-[11px] font-semibold transition">删除</button>
             </div>
 
-            <!-- 6 种交通方式耗时 -->
             <div class="mt-2 pt-2 border-t border-slate-100 grid grid-cols-3 gap-1.5 text-[10px] text-slate-600">
               <div class="bg-slate-50 rounded-lg px-2 py-1 truncate">🚶 步行 ${est.walk}</div>
               <div class="bg-slate-50 rounded-lg px-2 py-1 truncate">🚲 骑行 ${est.bike}</div>
@@ -1982,7 +1848,6 @@
         }
       }
 
-      /* 渲染多维度多选筛选弹窗（保持滚动位置 + 实时命中条数） */
       function renderFilterModalBody() {
         const body = document.getElementById('filterModalBody');
         const prevScrollTop = body.scrollTop;
@@ -2000,7 +1865,6 @@
           const wrap = document.createElement('div');
           wrap.className = 'flex flex-wrap gap-2';
 
-          // “不限”按钮
           const allBtn = document.createElement('button');
           allBtn.type = 'button';
           const isAll = selectedArr.length === 0;
@@ -2045,25 +1909,21 @@
 
         body.innerHTML = '';
 
-        // 1. 学科科目（多选）
         body.appendChild(buildChipGroup(
           '学科科目', '可多选（命中任意所选科目）',
           SUBJECT_OPTIONS, df.subjects, (v) => toggleInArray(df.subjects, v)
         ));
 
-        // 2. 学生年级段 / 群体（多选，含体育生、艺术生）
         body.appendChild(buildChipGroup(
           '学生年级段 / 群体', '可多选（含体育生、艺术生）',
           GRADE_OPTIONS, df.grades, (v) => toggleInArray(df.grades, v)
         ));
 
-        // 3. 授课形式（多选：一对一 / 一对多）
         body.appendChild(buildChipGroup(
           '授课形式', '可多选',
           CLASS_MODE_OPTIONS, df.classModes, (v) => toggleInArray(df.classModes, v)
         ));
 
-        // 4. 时间段（多选 + 防漏单勾选）
         const timeSec = buildChipGroup(
           '时间段', '可多选（18:00 后自动识别为晚上）',
           TIME_SLOT_OPTIONS, df.timeSlots, (v) => toggleInArray(df.timeSlots, v)
@@ -2078,7 +1938,6 @@
         timeSec.appendChild(flexRow);
         body.appendChild(timeSec);
 
-        // 5. 时薪范围（多选，含面议/老师报价）
         body.appendChild(buildChipGroup(
           '时薪范围（元/时）', '可多选（含面议/老师报价）',
           SALARY_RANGE_OPTIONS, df.salaryRanges,
@@ -2086,19 +1945,16 @@
           o => o.key, o => o.label
         ));
 
-        // 6. 师资身份（多选）
         body.appendChild(buildChipGroup(
           '师资身份', '可多选',
           TEACHER_TYPE_OPTIONS, df.teacherTypes, (v) => toggleInArray(df.teacherTypes, v)
         ));
 
-        // 7. 性别要求（多选）
         body.appendChild(buildChipGroup(
           '老师性别要求', '可多选',
           GENDER_OPTIONS, df.genders, (v) => toggleInArray(df.genders, v)
         ));
 
-        // 8. 双语/国际课程
         const intlSec = document.createElement('div');
         intlSec.className = 'space-y-2';
         intlSec.innerHTML = `<div class="text-xs font-bold text-slate-800">双语 / 国际课程</div>`;
@@ -2125,7 +1981,6 @@
         intlSec.appendChild(intlWrap);
         body.appendChild(intlSec);
 
-        // 9. 所属地区（多选 + 自由输入）
         const dynamicAreas = Array.from(new Set([
           ...PRESET_AREAS,
           ...state.records.map(r => r.area).filter(a => a && a !== '未标注地区')
@@ -2155,7 +2010,6 @@
         document.getElementById('btnApplyFilter').textContent = `确认筛选（命中 ${hitCount} 条）`;
       }
 
-      /* 渲染「核对与比对」弹窗 */
       function renderCompareModal() {
         const body = document.getElementById('compareModalBody');
         const evaluated = state.records.map(rec => ({
@@ -2229,7 +2083,6 @@
         `).join('');
       }
 
-      /* 渲染常用起点管理列表 */
       function renderOriginModalList() {
         const box = document.getElementById('originListContainer');
         box.innerHTML = '';
@@ -2288,7 +2141,6 @@
         document.getElementById('originPickBanner').classList.add('hidden');
       }
 
-      /* 渲染历史日志 */
       function renderHistoryLogs() {
         const box = document.getElementById('historyLogContainer');
         if (!state.historyLogs.length) {
@@ -2353,7 +2205,6 @@
         }).join('');
       }
 
-      /* 去重并覆盖写入记录 */
       function upsertRecords(newRecords) {
         let added = 0, updated = 0;
         newRecords.forEach(item => {
@@ -2475,13 +2326,11 @@
          11. 事件绑定与启动入口
          ===================================================================== */
       function bindEvents() {
-        // 搜索框
         document.getElementById('searchInput').addEventListener('input', (e) => {
           state.searchQuery = e.target.value;
           renderAll();
         });
 
-        // 筛选弹窗
         document.getElementById('btnOpenFilter').addEventListener('click', () => {
           state.draftFilters = cloneFilters(state.filters);
           renderFilterModalBody();
@@ -2500,7 +2349,6 @@
           renderAll();
         });
 
-        // 录入弹窗
         document.getElementById('btnOpenInput').addEventListener('click', () => {
           resetInputForm();
           setManualEditExpanded(false);
@@ -2516,7 +2364,6 @@
           setManualEditExpanded(isHidden);
         });
 
-        // 批量一键导入
         document.getElementById('btnBatchImport').addEventListener('click', () => {
           const blocks = getCurrentSplitBlocks();
           if (!blocks.length) {
@@ -2532,7 +2379,6 @@
           showToast(summary);
         });
 
-        // 仅解析填入下方微调
         document.getElementById('btnParseText').addEventListener('click', () => {
           const raw = document.getElementById('pasteRawText').value.trim();
           if (!raw) {
@@ -2558,7 +2404,6 @@
           showToast('已解析填入下方表单，可核对或微调后保存');
         });
 
-        // 保存单条记录（标题可留空自动生成）
         document.getElementById('btnSaveSingle').addEventListener('click', () => {
           const raw = document.getElementById('pasteRawText').value.trim();
           const area = document.getElementById('formArea').value.trim() || '未标注地区';
@@ -2604,7 +2449,6 @@
           showToast(updated ? '检测到相同记录，已覆盖更新' : '已保存新记录');
         });
 
-        // 核对与比对弹窗
         document.getElementById('btnOpenCompare').addEventListener('click', () => {
           renderCompareModal();
           document.getElementById('compareModal').classList.remove('hidden');
@@ -2619,7 +2463,6 @@
           });
         });
 
-        // 原文弹窗
         document.getElementById('btnCloseRawText').addEventListener('click', () => {
           document.getElementById('rawTextModal').classList.add('hidden');
         });
@@ -2627,10 +2470,8 @@
           copyTextToClipboard(state.currentRawModalText, '已复制完整原文');
         });
 
-        // 地铁路线面板关闭
         document.getElementById('btnCloseMetroPanel').addEventListener('click', hideMetroPanel);
 
-        // 起点管理弹窗
         document.getElementById('btnOpenOriginModal').addEventListener('click', () => {
           renderOriginModalList();
           document.getElementById('originModal').classList.remove('hidden');
@@ -2663,7 +2504,6 @@
         });
         document.getElementById('btnCancelOriginPick').addEventListener('click', exitOriginPickMode);
 
-        // 历史与备份弹窗
         document.getElementById('btnOpenHistory').addEventListener('click', () => {
           renderHistoryLogs();
           document.getElementById('historyModal').classList.remove('hidden');
@@ -2673,7 +2513,7 @@
         });
         document.getElementById('btnExportBackup').addEventListener('click', () => {
           const payload = {
-            version: '2.4',
+            version: '2.5',
             exportedAt: new Date().toISOString(),
             records: state.records,
             origins: state.origins,
@@ -2727,7 +2567,6 @@
           });
         });
 
-        // 通用确认弹窗
         document.getElementById('btnConfirmCancel').addEventListener('click', () => {
           document.getElementById('confirmModal').classList.add('hidden');
           state.confirmCallback = null;
